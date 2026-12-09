@@ -17,8 +17,8 @@ echo "[*] Installing required packages..."
 apt-get update -y || true
 apt-get install -y nginx vsftpd openssh-server sudo curl net-tools --no-install-recommends
 
-# 2. Deploy Web Files to /var/www/html (includes /backup/ and /backups/)
-echo "[*] Deploying web files and hidden backup directories..."
+# 2. Deploy Web Files to /var/www/html (includes /backups/)
+echo "[*] Deploying web files and hidden backups directory..."
 rm -rf /var/www/html/*
 cp -r "$SCRIPT_DIR/web/"* /var/www/html/
 chown -R www-data:www-data /var/www/html
@@ -102,6 +102,6 @@ echo "   TARGET ENVIRONMENT READY!                                        "
 echo "====================================================================="
 echo "Target IP: $LOCAL_IP"
 echo "Open Ports: 80 (HTTP), 21 (FTP), 2222 (SSH)"
-echo "Web Portal contains hidden directory: http://$LOCAL_IP/backup/"
+echo "Web Portal contains hidden directory: http://$LOCAL_IP/backups/"
 echo "FTP Directory contains ONLY: ssh_instructions.txt"
 echo "====================================================================="

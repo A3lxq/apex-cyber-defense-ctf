@@ -94,7 +94,7 @@ gobuster dir -u http://<TARGET_IP>/ -w /usr/share/wordlists/dirb/common.txt
 Gobuster v3.x
 ===============================================================
 /about.html           (Status: 200)
-/backup               (Status: 301) [--> /backup/]
+/backups               (Status: 301) [--> /backups/]
 /login.html           (Status: 200)
 /style.css            (Status: 200)
 ===============================================================
@@ -106,14 +106,14 @@ dirsearch -u http://<TARGET_IP>/
 ```
 **Output:**
 ```text
-[12:00:00] 301 -  169B  - /backup  ->  /backup/
-[12:00:00] 200 -  850B  - /backup/
+[12:00:00] 301 -  169B  - /backups  ->  /backups/
+[12:00:00] 200 -  850B  - /backups/
 ```
 
 ### Step 3.2: Download the Hidden Recovery Image
-Browse to `http://<TARGET_IP>/backup/` or download directly:
+Browse to `http://<TARGET_IP>/backups/` or download directly:
 ```bash
-wget http://<TARGET_IP>/backup/security_backup.png
+wget http://<TARGET_IP>/backups/security_backup.png
 ```
 
 ### Step 3.3: Decode the OpenSSH Key from Image Metadata

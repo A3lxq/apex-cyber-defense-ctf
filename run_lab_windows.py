@@ -8,7 +8,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 WEB_DIR = os.path.join(BASE_DIR, "web")
 
 # ---------------------------------------------------------------------------
-# 1. HTTP SERVER (Port 80 / 8080) - Serves Website & Hidden /backup/ Directory
+# 1. HTTP SERVER (Port 80 / 8080) - Serves Website & Hidden /backups/ Directory
 # ---------------------------------------------------------------------------
 class CustomHTTPHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
@@ -21,7 +21,7 @@ def run_http_server(port=80):
     try:
         server = HTTPServer(("0.0.0.0", port), CustomHTTPHandler)
         print(f"[+] [PORT {port}] HTTP Web Server running at http://localhost:{port}/")
-        print(f"    [Web Structure] Hidden Directory available: http://localhost:{port}/backup/")
+        print(f"    [Web Structure] Hidden Directory available: http://localhost:{port}/backups/")
         server.serve_forever()
     except PermissionError:
         print(f"[!] Port {port} requires Administrator privileges. Retrying on port 8080...")
@@ -43,7 +43,7 @@ def run_ftp_server(port=21):
         sock.bind(("0.0.0.0", port))
         sock.listen(5)
         print(f"[+] [PORT {port}] FTP Gateway running (User: alicesmith | Pass: CyberVanguard)")
-        print(f"    [FTP Content] ONLY ssh_instructions.txt is hosted (Points to web /backup/)")
+        print(f"    [FTP Content] ONLY ssh_instructions.txt is hosted (Points to web /backups/)")
     except PermissionError:
         print(f"[!] Port {port} requires Admin. Retrying FTP on port 2121...")
         run_ftp_server(2121)
@@ -130,7 +130,7 @@ def handle_ftp_client(conn, addr, instructions_content):
                     conn.sendall(b"226 Transfer complete.\r\n")
                     print(f"[FTP] {addr[0]} retrieved {target_file}")
                 else:
-                    conn.sendall(b"550 File not found. Notice: Keys are stored in the web /backup/ directory! Check ssh_instructions.txt.\r\n")
+                    conn.sendall(b"550 File not found. Notice: Keys are stored in the web /backups/ directory! Check ssh_instructions.txt.\r\n")
             elif cmd == "QUIT":
                 conn.sendall(b"221 Goodbye.\r\n")
                 break
