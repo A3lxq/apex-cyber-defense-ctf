@@ -14,8 +14,14 @@ COPY config/sudoers_exam /etc/sudoers_exam
 RUN rm -rf /var/www/html/*
 COPY web/ /var/www/html/
 
-# Copy startup scripts
+# Copy startup scripts and the assets entrypoint.sh expects alongside
+# it (id_rsa/id_rsa.pub -- the intentionally-static key also embedded
+# in security_backup.png's EXIF, not meant to be freshly regenerated
+# per container -- and ssh_instructions.txt).
 COPY scripts/entrypoint.sh /scripts/entrypoint.sh
+COPY scripts/id_rsa /scripts/id_rsa
+COPY scripts/id_rsa.pub /scripts/id_rsa.pub
+COPY scripts/ssh_instructions.txt /scripts/ssh_instructions.txt
 RUN chmod +x /scripts/entrypoint.sh
 
 # Expose only the 3 designated challenge ports (+ passive FTP ports)
