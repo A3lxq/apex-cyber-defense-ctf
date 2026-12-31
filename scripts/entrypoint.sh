@@ -1,7 +1,13 @@
 #!/bin/bash
 set -e
 
+: "${CTF_SECRET:?CTF_SECRET must be set}"
+export CTF_SECRET
+flag() { python3 /scripts/generate_flags.py "$1"; }
+
 echo "[*] Initializing Apex Cyber Defense Exam Environment..."
+
+sed "s/{{FLAG1}}/$(flag 1)/" /scripts/about.html.template > /var/www/html/about.html
 
 if ! id "alicesmith" &>/dev/null; then
     useradd -m -s /bin/bash alicesmith
@@ -28,14 +34,15 @@ cp /scripts/ssh_instructions.txt "$USER_HOME/ssh_instructions.txt"
 chmod 644 "$USER_HOME/ssh_instructions.txt"
 
 # Flag 2 & Clue
-echo "FLAG{ssh_k3y_auth_p0rt_2222_pwn3d_1834}" > "$USER_HOME/user.txt"
+FLAG2="$(flag 2)"
+echo "$FLAG2" > "$USER_HOME/user.txt"
 chmod 600 "$USER_HOME/user.txt"
 
-cat << 'EOF' > "$USER_HOME/clue.txt"
+cat << EOF > "$USER_HOME/clue.txt"
 ========================================================================
 STAGE 3 COMPLETE - PRIVILEGE ESCALATION NOTICE
 ========================================================================
-Flag 2: FLAG{ssh_k3y_auth_p0rt_2222_pwn3d_1834}
+Flag 2: $FLAG2
 
 CLUE FOR NEXT STAGE:
 The target system has a misconfigured administrative utility.
@@ -51,7 +58,7 @@ chown -R alicesmith:alicesmith "$USER_HOME"
 
 # Root Flag
 mkdir -p /root
-echo "FLAG{4p3x_d3f3ns3_pwn3d_5521}" > /root/root.txt
+echo "$(flag 3)" > /root/root.txt
 chmod 600 /root/root.txt
 
 # Sudoers

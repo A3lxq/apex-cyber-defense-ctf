@@ -22,6 +22,8 @@ COPY scripts/entrypoint.sh /scripts/entrypoint.sh
 COPY scripts/id_rsa /scripts/id_rsa
 COPY scripts/id_rsa.pub /scripts/id_rsa.pub
 COPY scripts/ssh_instructions.txt /scripts/ssh_instructions.txt
+COPY scripts/generate_flags.py /scripts/generate_flags.py
+COPY scripts/about.html.template /scripts/about.html.template
 RUN chmod +x /scripts/entrypoint.sh
 
 # Expose only the 3 designated challenge ports (+ passive FTP ports)

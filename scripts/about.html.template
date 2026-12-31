@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- STAGE 1 RECON FLAG: FLAG{w3b_r3c0n_us3rn4m3_f0und_9482} -->
+  <!-- STAGE 1 RECON FLAG: {{FLAG1}} -->
   <!-- DEV NOTE: External web login is disabled globally. Alice must use the FTP Gateway on Port 21 to transfer keypairs and maintenance logs. -->
 
   <nav>
